@@ -1,0 +1,8 @@
+Item1, yellow, black
+Item2, coral, black
+Item3 Work, forest green, white
+Item4, medium purple, white
+Item5, deep sky blue, white
+Item6, dark khaki, white
+Item7, maroon, white
+Item8, gray, white
