@@ -1,0 +1,3 @@
+A program to keep track of time use. The user can write the activities in activities_list.txt. The main program, time_use_report.pyw, has a GUI interface that allows the user to click a button corresponding to an activity when starting that activity. The program shows the time use for that day as a color-coded timeline, and each time it is updated, it saves the time use report in a text file. Each time use report contains a list of activities and the time stamps for when they started. Exiting the program updates the text file with "Sign off" at the moment when the program closes.
+
+time_use_report_weekly.py compiles the time use reports for a week into a file showing how much time the user spent on each activity during that week.
