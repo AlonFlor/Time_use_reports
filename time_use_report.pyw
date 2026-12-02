@@ -101,8 +101,7 @@ def read_records(file_loc):
 #choose if read-only, open records from chosen day (today if no day is chosen)
 to_open = None
 read_only = False
-activities_file_loc = "activities_list3.txt"
-old_window = False
+activities_file_loc = "activities_list.txt"
 
 
 if len(sys.argv) > 1:
@@ -115,18 +114,15 @@ if len(sys.argv) > 1:
     if now.strftime("%Y-%m-%d") != to_open[:-11]:
         read_only = True
         
-        #use the second old activities list for dates before 23 August 2026.
+        #example code to use in case the user wants to alter the activities list, and be able to read records made using the old list.
+        '''
+        #use the second old activities list for dates before 2 January 2025.
         to_open_date = datetime.datetime.strptime(to_open[:to_open.rindex(".")], "%Y-%m-%d")
-        activites_list_change_date = datetime.datetime(2026, 8, 23)
+		activites_list_change_date = datetime.datetime(2025, 1, 2)
+		
         if to_open_date < activites_list_change_date:
-            activities_file_loc = "activities_list2.txt"
-            old_window = True
-        
-        #use the first old activities list for dates before 15 Feb 2026.
-        to_open_date = datetime.datetime.strptime(to_open[:to_open.rindex(".")], "%Y-%m-%d")
-        activites_list_change_date = datetime.datetime(2026, 2, 15)
-        if to_open_date < activites_list_change_date:
-            activities_file_loc = "activities_list.txt"
+            activities_file_loc = "activities_list_old.txt"
+		'''
 else:
     now = datetime.datetime.now()
     to_open = now.strftime("%Y-%m-%d") + ".timereport"
@@ -341,10 +337,7 @@ def quit_program():
 if not read_only:
     window.after(1000, update_time)
 window.protocol("WM_DELETE_WINDOW", quit_program)
-if old_window:
-    window.geometry("900x750")
-    window.minsize(900, 750)
-else:
-    window.geometry("900x817")
-    window.minsize(900, 817)
+
+window.geometry("900x817")
+window.minsize(900, 817)
 window.mainloop()
