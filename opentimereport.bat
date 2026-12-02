@@ -1,1 +1,1 @@
-time_use_report.pyw %*
+start pythonw.exe time_use_report.pyw %*

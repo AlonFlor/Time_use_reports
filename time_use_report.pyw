@@ -27,6 +27,8 @@ import datetime
 import os
 import sys
 
+print("args:", sys.argv)
+
 font_size = 25
 
 activities_dictionary = {}
@@ -99,26 +101,32 @@ def read_records(file_loc):
 #choose if read-only, open records from chosen day (today if no day is chosen)
 to_open = None
 read_only = False
-activities_file_loc = "activities_list.txt"
+activities_file_loc = "activities_list3.txt"
+old_window = False
+
 
 if len(sys.argv) > 1:
     to_open = sys.argv[1]
     print(to_open)
-    read_from = sys.argv[1].rindex("\\") + 1
+    read_from = sys.argv[1].rfind("\\") + 1
     to_open = to_open[read_from:]
 
     now = datetime.datetime.now()
     if now.strftime("%Y-%m-%d") != to_open[:-11]:
         read_only = True
-		
-		#example code to use in case the user wants to alter the activities list, and be able to read records made using the old list.
-        '''
-        #use the second old activities list for dates before 2 January 2025.
+        
+        #use the second old activities list for dates before 23 August 2026.
         to_open_date = datetime.datetime.strptime(to_open[:to_open.rindex(".")], "%Y-%m-%d")
-        activites_list_change_date = datetime.datetime(2025, 1, 2)
+        activites_list_change_date = datetime.datetime(2026, 8, 23)
         if to_open_date < activites_list_change_date:
-            activities_file_loc = "activities_list_old.txt"
-		'''
+            activities_file_loc = "activities_list2.txt"
+            old_window = True
+        
+        #use the first old activities list for dates before 15 Feb 2026.
+        to_open_date = datetime.datetime.strptime(to_open[:to_open.rindex(".")], "%Y-%m-%d")
+        activites_list_change_date = datetime.datetime(2026, 2, 15)
+        if to_open_date < activites_list_change_date:
+            activities_file_loc = "activities_list.txt"
 else:
     now = datetime.datetime.now()
     to_open = now.strftime("%Y-%m-%d") + ".timereport"
@@ -129,7 +137,7 @@ read_records(to_open)
 
 #create window
 window = tk.Tk()
-window.title("Time Use Reports")
+window.title(f"Time Use Reports - Python {sys.version_info.major}.{sys.version_info.minor}")
 main_space = tk.Frame(master=window)
 top_space = tk.Frame(master=main_space)
 activities_space = tk.Frame(master=top_space, highlightbackground="black", highlightthickness=1)
@@ -333,7 +341,10 @@ def quit_program():
 if not read_only:
     window.after(1000, update_time)
 window.protocol("WM_DELETE_WINDOW", quit_program)
-
-window.geometry("900x817")
-window.minsize(900, 817)
+if old_window:
+    window.geometry("900x750")
+    window.minsize(900, 750)
+else:
+    window.geometry("900x817")
+    window.minsize(900, 817)
 window.mainloop()
